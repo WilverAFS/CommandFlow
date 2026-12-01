@@ -1,0 +1,21 @@
+main {
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+textarea {
+  width: 100%;
+  font-family: monospace;
+}
+
+button {
+  margin-top: 0.5rem;
+}
+
+pre {
+  background: #f4f4f4;
+  padding: 0.5rem;
+  overflow-x: auto;
+}

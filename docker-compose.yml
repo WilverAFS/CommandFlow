@@ -1,0 +1,41 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://commandflow:commandflow@postgres:5432/commandflow
+      - MAILPIT_HOST=mailpit
+      - MAILPIT_PORT=1025
+    depends_on:
+      - postgres
+      - mailpit
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=commandflow
+      - POSTGRES_PASSWORD=commandflow
+      - POSTGRES_DB=commandflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pgdata:
