@@ -93,5 +93,5 @@ docs/
 
 ## Equipo
 
-Wilver Flores (motor del lenguaje) y Diego Pacheco (ejecución, API, frontend,
-Docker). Entrega máxima: jueves 3 de diciembre de 2026.
+- Wilver Alofredo Flores Santiago: Motor del lenguaje, gestion del proyecto y documentacion.
+- Diego Pacheco Cruz: Ejecución, API, frontend y Docker
