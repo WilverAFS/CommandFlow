@@ -8,7 +8,20 @@ export type Dispositivo = {
   tipo: string;
   estado: string;
   operaciones: string[];
+  configuracion?: Record<string, unknown>;
 };
+
+export type Salud = {
+  success: boolean;
+  message: string;
+  data: { status: string; database: string; version: string };
+};
+
+export async function salud(): Promise<Salud> {
+  const respuesta = await fetch(`${BASE}/health`);
+  if (!respuesta.ok) throw new Error("No se pudo consultar la salud de la API");
+  return respuesta.json();
+}
 
 export async function listarDispositivos(): Promise<Dispositivo[]> {
   const respuesta = await fetch(`${BASE}/dispositivos`);
