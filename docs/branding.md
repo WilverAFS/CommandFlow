@@ -46,19 +46,12 @@ El SVG es plano; el efecto neón se aplica con CSS:
 }
 ```
 
-## Estado en develop (issue #9)
+## Estado (PR #21: PWA completa)
 
-`manifest.webmanifest` y este documento ya están en `develop` desde este
-issue. El `favicon.svg` de `frontend/public/` es una recreación original
-del logo (casa naranja con `>_` azul, fondo transparente) hecha para
-este PR: el archivo de Wilver que vive en `feature/frontend` no se pudo
-transferir por la API de GitHub, que solo acepta archivos de texto.
-
-Los iconos binarios (`favicon.ico`, `icon-192.png`, `icon-512.png`,
-`icon-maskable-512.png`, `apple-touch-icon.png`) YA existen en
-`feature/frontend/frontend/public/`, pero no se pudieron subir en este
-PR por la misma razón (la API usada no admite binarios). Hay que
-copiarlos a `frontend/public/` por la web de GitHub (o con `render.py`)
-antes de la entrega: sin ellos el manifiesto referencia iconos que no
-existen y la PWA no se puede instalar. El service worker mínimo
-(`frontend/public/sw.js`) ya está en su sitio.
+En esta rama `frontend/public/` ya tiene todo lo necesario para la PWA:
+`favicon.svg` (el logo original, no la recreación del PR #20),
+`favicon.ico`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`,
+`apple-touch-icon.png`, `manifest.webmanifest` y el service worker mínimo
+(`sw.js`). El manifiesto referencia los 3 PNG y todos existen, así que la
+aplicación se puede instalar como PWA. Si algún icono hay que regenerarlo,
+usar `render.py` desde la geometría de `logo.svg`.
