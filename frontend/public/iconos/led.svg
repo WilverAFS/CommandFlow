@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- LED (diodo): campana, base y dos patas (la izquierda, más larga). -->
+  <path d="M30 56 V40 A20 20 0 0 1 70 40 V56" />
+  <path d="M22 56 H78" />
+  <path d="M40 56 V90" />
+  <path d="M60 56 V80" />
+</svg>

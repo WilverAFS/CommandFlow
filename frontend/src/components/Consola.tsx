@@ -27,11 +27,34 @@ function estadoClase(estado: string): string {
  * vuelva a pedir los dispositivos y se vea el cambio sin recargar.
  *
  * `simple` (dashboard): solo la consola con el botón de ejecutar (▶) en
- * la esquina superior derecha del recuadro y, debajo, si se completó
- * bien o si ocurrió un error. Sin texto de ayuda, sin botón de limpiar,
- * sin ejemplos y sin la salida de IR ni los resultados (eso queda para
- * la vista Consola completa).
+ * la esquina superior derecha del recuadro y, debajo, un recuadro de
+ * salida siempre visible, con área fija para que la pantalla no se
+ * desplace: ahí va si se completó bien o si hubo error, y la salida
+ * de las operaciones que la tienen (CONSULTAR, LISTAR…). Sin texto de
+ * ayuda, sin botón de limpiar, sin ejemplos y sin la salida de IR
+ * (eso queda para la vista Consola completa).
  */
+
+/** Mensajes internos de la IR que no son salida para el usuario. */
+function esSalida(mensaje: string | null): boolean {
+  return (
+    mensaje !== null && !mensaje.startsWith("Comparación guardada en ")
+  );
+}
+
+/** Icono de limpiar (recogedor, `frontend/public/iconos/limpiar.svg`). */
+function IconoLimpiar() {
+  return (
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M50 8 V36" />
+      <path d="M28 44 Q28 36 36 36 H64 Q72 36 72 44 L79 84 Q80 90 74 90 H26 Q20 90 21 84 Z" />
+      <path d="M27 58 H73" />
+      <path d="M40 72 V90" />
+      <path d="M60 72 V90" />
+    </svg>
+  );
+}
+
 export default function Consola({
   alEjecutar,
   simple = false,
@@ -82,44 +105,74 @@ export default function Consola({
             onChange={(e) => setTexto(e.target.value)}
             placeholder={"ENCENDER led1"}
           />
-          <button
-            type="button"
-            className="boton-play"
-            onClick={() => void ejecutarTexto(texto)}
-            disabled={cargando || texto.trim() === ""}
-            aria-label={cargando ? "Ejecutando…" : "Ejecutar"}
-            title="Ejecutar"
-          >
-            ▶
-          </button>
+          <div className="acciones-consola">
+            <button
+              type="button"
+              className="boton-limpiar"
+              onClick={() => {
+                setTexto("");
+                setResultado(null);
+                setErrorMotor(null);
+                setErrorRed(null);
+              }}
+              aria-label="Limpiar consola y salida"
+              title="Limpiar"
+            >
+              <IconoLimpiar />
+            </button>
+            <button
+              type="button"
+              className="boton-play"
+              onClick={() => void ejecutarTexto(texto)}
+              disabled={cargando || texto.trim() === ""}
+              aria-label={cargando ? "Ejecutando…" : "Ejecutar"}
+              title="Ejecutar"
+            >
+              ▶
+            </button>
+          </div>
         </div>
 
-        {errorRed && (
-          <p role="alert" className="caja-error">
-            {errorRed}
-          </p>
-        )}
-
-        {errorMotor && (
-          <div role="alert" className="caja-error">
-            <strong>
-              {errorMotor.code}
-              {errorMotor.stage ? ` · ${errorMotor.stage}` : ""}
-              {errorMotor.line !== undefined
-                ? ` · línea ${errorMotor.line}, columna ${errorMotor.column ?? "?"}`
-                : ""}
-            </strong>
-            <p>{errorMotor.message}</p>
-          </div>
-        )}
-
-        {resultado && (
-          <p role="status" className="estado-ejecucion">
-            {resultado.estado === "COMPLETADA"
-              ? "✓ Completado correctamente."
-              : "⚠ Completado con errores."}
-          </p>
-        )}
+        <div className="salida" aria-live="polite" aria-label="Salida">
+          {cargando ? (
+            <p>Ejecutando…</p>
+          ) : errorRed ? (
+            <p role="alert">{errorRed}</p>
+          ) : errorMotor ? (
+            <>
+              <p role="alert">
+                <strong>
+                  {errorMotor.code}
+                  {errorMotor.stage ? ` · ${errorMotor.stage}` : ""}
+                  {errorMotor.line !== undefined
+                    ? ` · línea ${errorMotor.line}, columna ${errorMotor.column ?? "?"}`
+                    : ""}
+                </strong>
+              </p>
+              <p>{errorMotor.message}</p>
+            </>
+          ) : resultado ? (
+            <>
+              <p>
+                {resultado.estado === "COMPLETADA"
+                  ? "✓ Completado correctamente."
+                  : "⚠ Completado con errores."}
+              </p>
+              {resultado.resultados
+                .filter((r) => esSalida(r.mensaje))
+                .map((r, i) => (
+                  <p key={`${r.linea ?? i}-${r.instruccion ?? i}`}>
+                    {r.mensaje}
+                    {r.codigo_error ? ` (${r.codigo_error})` : ""}
+                  </p>
+                ))}
+            </>
+          ) : (
+            <p className="salida-vacia">
+              Aquí verás el resultado de la ejecución.
+            </p>
+          )}
+        </div>
       </section>
     );
   }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Limpiar (recogedor): mango, cuerpo, separador y dos muescas. -->
+  <path d="M50 8 V36" />
+  <path d="M28 44 Q28 36 36 36 H64 Q72 36 72 44 L79 84 Q80 90 74 90 H26 Q20 90 21 84 Z" />
+  <path d="M27 58 H73" />
+  <path d="M40 72 V90" />
+  <path d="M60 72 V90" />
+</svg>

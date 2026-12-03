@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
+  <!-- Alarma (sirena): rayos, campana con "!" y base. -->
+  <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+    <path d="M14 44 H24" fill="none" />
+    <path d="M22 28 L29 35" fill="none" />
+    <path d="M50 16 V26" fill="none" />
+    <path d="M71 35 L78 28" fill="none" />
+    <path d="M76 44 H86" fill="none" />
+  </g>
+  <path d="M30 64 V44 A20 20 0 0 1 70 44 V64 Z" />
+  <rect x="24" y="68" width="52" height="9" rx="2" />
+  <!-- La "!" va en el color del fondo, como un hueco. -->
+  <rect x="47.5" y="36" width="5" height="16" rx="2.5" fill="var(--bg, #ffffff)" stroke="none" />
+  <circle cx="50" cy="58" r="3.2" fill="var(--bg, #ffffff)" stroke="none" />
+</svg>
