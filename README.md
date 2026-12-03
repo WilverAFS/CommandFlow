@@ -45,6 +45,33 @@ docker compose up --build
 La aplicación debe poder ejecutarse en otra computadora siguiendo estas
 instrucciones, sin pasos manuales adicionales.
 
+En el primer arranque el backend aplica solo las migraciones de Alembic y el
+seed de los 5 dispositivos (ver `backend/entrypoint.sh`), así que no hay que
+correr `alembic upgrade head` ni `python -m app.db.seed` a mano.
+
+## Verificación con Docker
+
+```bash
+sh scripts/verificar_docker.sh
+```
+
+El script levanta el stack, comprueba que responden el frontend (5173), la
+API (8000, `/docs` y `/api/v1/health` con `database: up`), los 5
+dispositivos en `GET /api/v1/dispositivos` y Mailpit (8025), envía un correo
+de prueba con `ENVIAR CORREO` y comprueba que aparece en la bandeja de
+Mailpit. Al terminar para el stack (`docker compose down -v`), salvo que se
+pase `--dejar-levantado`. Ver también `docker compose ps` y
+`docker compose logs backend` si algo falla.
+
+Para parar el stack manualmente:
+
+```bash
+docker compose down -v
+```
+
+(`-v` borra el volumen `pgdata` con los datos de PostgreSQL; sin `-v` los
+datos se conservan entre arranques.)
+
 ## Desarrollo sin Docker
 
 Backend:
@@ -52,6 +79,8 @@ Backend:
 ```bash
 cd backend
 pip install -r requirements.txt
+alembic upgrade head
+python -m app.db.seed
 uvicorn app.main:app --reload
 ```
 

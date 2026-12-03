@@ -1,3 +1,18 @@
+# CommandFlow — Docker Compose (issue #10).
+#
+# Un solo comando levanta todo el sistema:
+#   docker compose up --build
+#
+# Servicios y puertos (ver Documentacion-CommandFlow, "Configuración Docker"):
+#   frontend  React + Vite ............ http://localhost:5173
+#   backend   FastAPI ................. http://localhost:8000/docs
+#   postgres  PostgreSQL 16 ........... localhost:5432
+#   mailpit   SMTP de pruebas ......... localhost:1025, bandeja http://localhost:8025
+#
+# En el primer arranque el backend aplica las migraciones de Alembic y el
+# seed (ver backend/entrypoint.sh). Sin eso, en una base de datos vacía el
+# backend arrancaba sin tablas y la persistencia quedaba desactivada.
+
 services:
   frontend:
     build: ./frontend
@@ -6,19 +21,34 @@ services:
     environment:
       - VITE_API_URL=http://localhost:8000/api/v1
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:5173/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   backend:
     build: ./backend
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://commandflow:commandflow@postgres:5432/commandflow
+      - DATABASE_URL=postgresql+psycopg2://commandflow:commandflow@postgres:5432/commandflow
       - MAILPIT_HOST=mailpit
       - MAILPIT_PORT=1025
     depends_on:
-      - postgres
-      - mailpit
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   postgres:
     image: postgres:16-alpine
@@ -30,6 +60,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commandflow -d commandflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   mailpit:
     image: axllent/mailpit
