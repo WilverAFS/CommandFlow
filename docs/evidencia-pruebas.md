@@ -104,12 +104,13 @@ por peticiones separadas, con los errores correspondientes.
   llega con destinatario, asunto `CommandFlow` y cuerpo correctos) y el
   script `scripts/verificar_docker.sh` lo comprueba contra Mailpit en el
   stack de Docker.
-- **Docker desde cero:** `docker compose up --build` en una máquina
-  limpia no se pudo verificar en el entorno de desarrollo (sin Docker);
-  el script `scripts/verificar_docker.sh` existe para correrlo en una
-  máquina con Docker. El `entrypoint.sh` del backend sí se verificó
-  contra PostgreSQL real en base vacía: espera a PostgreSQL, aplica las
-  migraciones, carga el seed y arranca el servidor.
+- **Docker desde cero:** `docker compose up --build` se verificó el 3 dic
+  2026 en la instancia `instance-commandflow` (GCP): los 4 servicios
+  levantan a la primera y `scripts/verificar_docker.sh` pasa sus 8
+  comprobaciones (salud con base de datos, 5 dispositivos, correo en
+  Mailpit). El despliegue público está en
+  https://commandflow.wilverafs.dev (Mailpit en
+  https://mailpit.commandflow.wilverafs.dev).
 - **PWA instalable:** los 8 archivos están en `frontend/public/`
   (`favicon.svg`, `favicon.ico`, `icon-192.png`, `icon-512.png`,
   `icon-maskable-512.png`, `apple-touch-icon.png`,

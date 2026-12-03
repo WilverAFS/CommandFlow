@@ -46,8 +46,8 @@ consola → API → motor → ejecutor → panel.
 | 1 | `ENCENDER led1` | led1 pasa a ENCENDIDO en el panel; la respuesta muestra la IR `SET_STATE led1 ON, HALT` |
 | 2 | `CONSULTAR led1` | El registro muestra `led1 está ENCENDIDO` |
 | 3 | `SI led1 == ENCENDIDO ENTONCES APAGAR led1` | led1 vuelve a APAGADO (condicional verdadera) |
-| 4 | `ACTIVAR alarma1` | alarma1 queda ACTIVADA |
-| 5 | `DESACTIVAR alarma1` | alarma1 queda DESACTIVADA |
+| 4 | `DESACTIVAR alarma1` | alarma1 queda DESACTIVADA |
+| 5 | `ACTIVAR alarma1` | alarma1 queda ACTIVADA |
 | 6 | `LISTAR DISPOSITIVOS` | El registro lista los 5 dispositivos |
 
 ## 2. Notificación visible en la interfaz
@@ -60,7 +60,7 @@ consola → API → motor → ejecutor → panel.
 
 | # | Comando en la consola | Resultado esperado |
 |---|---|---|
-| 8 | `ENVIAR CORREO A "demo@local.test" MENSAJE "Prueba"` | La consola muestra `Email enviado a demo@local.test`; en http://localhost:8025 aparece el correo en la bandeja, con asunto `CommandFlow` |
+| 8 | `ENVIAR CORREO A "demo@local.test" MENSAJE "Prueba"` | La consola muestra `Email enviado a demo@local.test` y la sección Correos con `demo@local.test — Prueba (enviado)`; en http://localhost:8025 aparece el correo en la bandeja, con asunto `CommandFlow` |
 
 ## 4. CRUD y clima (Tabla 15)
 
@@ -70,7 +70,7 @@ consola:
 | # | Comando en la consola | Resultado esperado |
 |---|---|---|
 | 9 | `CREAR DISPOSITIVO clima2 TIPO CLIMA NOMBRE "Recámara"` | clima2 aparece en el panel, apagado |
-| 10 | `CONSULTAR clima2` | Muestra tipo CLIMA, estado APAGADO y configuración 24 °C / AUTOMATICO |
+| 10 | `CONSULTAR clima2` | El registro muestra `clima2 está APAGADO`; la tarjeta muestra tipo CLIMA y configuración 24 °C / AUTOMATICO |
 | 11 | `ACTUALIZAR DISPOSITIVO clima2 UBICACION "Planta alta"` | La tarjeta de clima2 muestra ubicación `Planta alta` |
 | 12 | `CONFIGURAR clima2 TEMPERATURA 24` | La tarjeta muestra temperatura objetivo 24 °C |
 | 13 | `ENCENDER clima2` | clima2 pasa a ENCENDIDO |
@@ -104,14 +104,3 @@ docker compose down -v
 
 (`-v` borra los datos de PostgreSQL; sin `-v` los datos se conservan
 entre arranques.)
-
-## Pendientes conocidos (no bloquean la demo)
-
-- **Verificación real con Docker**: `docker compose up --build` y el
-  correo real en Mailpit no se pudieron verificar en el entorno de
-  desarrollo (sin Docker); la verificación completa es
-  `sh scripts/verificar_docker.sh` en una máquina con Docker.
-- **PWA instalable**: los iconos PNG/ICO del manifiesto están en la
-  rama `feature/frontend` y hay que copiarlos a `frontend/public/` por
-  la web de GitHub (pendiente del issue #9); sin ellos la aplicación
-  funciona, pero el manifiesto referencia iconos inexistentes.
