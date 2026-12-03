@@ -1,8 +1,11 @@
 # Branding CommandFlow
 
 Logo: casa con `>_` dentro (casa inteligente con consola), estilo neón futurista.
+
 Colores: `#FF8000` naranja, `#1040F9` azul, `#E6E6E6` gris claro, `#1A1A1A` casi negro.
+
 Modo oscuro: fondo `#1A1A1A`, texto `#E6E6E6`. Modo claro: fondo `#E6E6E6`, texto `#1A1A1A`.
+
 En ambos, naranja como acento principal y azul como secundario, con glow neón.
 
 ## Archivos
@@ -42,3 +45,20 @@ El SVG es plano; el efecto neón se aplica con CSS:
           drop-shadow(0 0 18px rgba(16, 64, 249, 0.45));
 }
 ```
+
+## Estado en develop (issue #9)
+
+`manifest.webmanifest` y este documento ya están en `develop` desde este
+issue. El `favicon.svg` de `frontend/public/` es una recreación original
+del logo (casa naranja con `>_` azul, fondo transparente) hecha para
+este PR: el archivo de Wilver que vive en `feature/frontend` no se pudo
+transferir por la API de GitHub, que solo acepta archivos de texto.
+
+Los iconos binarios (`favicon.ico`, `icon-192.png`, `icon-512.png`,
+`icon-maskable-512.png`, `apple-touch-icon.png`) YA existen en
+`feature/frontend/frontend/public/`, pero no se pudieron subir en este
+PR por la misma razón (la API usada no admite binarios). Hay que
+copiarlos a `frontend/public/` por la web de GitHub (o con `render.py`)
+antes de la entrega: sin ellos el manifiesto referencia iconos que no
+existen y la PWA no se puede instalar. El service worker mínimo
+(`frontend/public/sw.js`) ya está en su sitio.
