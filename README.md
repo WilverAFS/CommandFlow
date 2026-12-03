@@ -13,6 +13,8 @@ CONSULTAR led2
 DESACTIVAR alarma1
 SI led1 == ENCENDIDO ENTONCES APAGAR led1
 ENVIAR CORREO A "usuario@ejemplo.com" MENSAJE "Hola"
+CONFIGURAR clima1 TEMPERATURA 24
+CREAR DISPOSITIVO clima2 TIPO CLIMA NOMBRE "Recámara"
 ```
 
 Por dentro, cada instrucción pasa por: analizador léxico → analizador
@@ -77,12 +79,55 @@ datos se conservan entre arranques.)
 El guion paso a paso de la demostración final (consola, notificaciones,
 correo en Mailpit, CRUD y clima, errores e historial) está en
 [`docs/demo.md`](docs/demo.md). Las pruebas automatizadas que lo
-respaldan están en `backend/tests/test_integracion.py`:
+respaldan están en `backend/tests/test_integracion.py`.
+
+## Pruebas
+
+Backend (339 pruebas en verde, Pytest):
 
 ```bash
 cd backend
 pytest tests/
 ```
+
+| Archivo | Casos |
+|---|---|
+| `test_lexer.py` | 59 |
+| `test_parser.py` | 50 |
+| `test_semantico.py` | 88 |
+| `test_ir.py` | 72 |
+| `test_motor.py` | 22 |
+| `test_ejecutor.py` | 10 |
+| `test_api_persistencia.py` | 12 |
+| `test_integracion.py` | 23 |
+| `test_health.py` | 3 |
+
+Las 23 de integración cubren las 13 pruebas funcionales obligatorias de la
+consigna y los 9 escenarios ampliados de la Tabla 15 del documento
+(CRUD y clima por la consola, como peticiones separadas).
+
+Frontend (build y lint):
+
+```bash
+cd frontend
+npm run build
+npm run lint
+```
+
+## Variables de entorno
+
+Backend (`backend/.env.example` → copiar como `backend/.env`):
+
+- `DATABASE_URL`: conexión a PostgreSQL.
+- `MAILPIT_HOST` (por defecto `localhost`) y `MAILPIT_PORT` (por defecto
+  `1025`): servidor SMTP de pruebas. El código lee `MAILPIT_HOST` /
+  `MAILPIT_PORT` (no `SMTP_HOST` / `SMTP_PORT`). En Docker Compose,
+  `MAILPIT_HOST=mailpit` lo fija `docker-compose.yml`.
+
+Frontend (`frontend/.env.example` → copiar como `frontend/.env`):
+
+- `VITE_API_URL`: URL base de la API (por defecto
+  `http://localhost:8000/api/v1`).
 
 ## Desarrollo sin Docker
 
@@ -90,6 +135,8 @@ Backend:
 
 ```bash
 cd backend
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 alembic upgrade head
 python -m app.db.seed
@@ -109,28 +156,49 @@ npm run dev
 ```
 backend/
   app/
-    main.py          # FastAPI: salud, dispositivos, ejecutar
+    main.py          # FastAPI: salud, dispositivos, ejecutar, historial
     dispositivos.py  # Tabla de símbolos inicial (dispositivos simulados)
     lexer/           # Analizador léxico
     parser/          # Analizador sintáctico + AST
     semantico/       # Tabla de símbolos y validaciones semánticas
     ir/              # Generador de código intermedio + optimizador
     ejecutor/        # Máquina virtual
-  tests/             # Pytest
+    db/              # SQLAlchemy + Alembic + seed (persistencia)
+  alembic/           # Migraciones
+  tests/             # Pytest (339 pruebas)
 frontend/
   src/
     components/      # Consola, panel de dispositivos, historial
+    pages/           # Dashboard, consola, dispositivos, historial
     services/        # Cliente de la API
+    pwa.ts           # Registro del service worker
+  public/
+    manifest.webmanifest  # Manifiesto PWA
+    sw.js            # Service worker mínimo
+    favicon.svg, favicon.ico, icon-192.png, icon-512.png,
+    icon-maskable-512.png, apple-touch-icon.png  # Iconos PWA
 docs/
   gramatica.md       # Gramática EBNF, tokens, IR y casos de prueba
+  demo.md            # Guion de la demostración final (21 pasos)
+  branding.md        # Logo, colores y archivos PWA
+  revision-documentacion.md  # Auditoría: documento vs código final
+  evidencia-pruebas.md       # Evidencia de pruebas (para el documento)
+  demostracion-final.md      # Demostración final (para el documento)
+scripts/
+  verificar_docker.sh  # Verificación del stack con Docker
+docker-compose.yml   # frontend, backend, postgres, mailpit
 ```
 
 ## Ramas
 
 - `main`: estable, solo se fusiona desde `develop`.
 - `develop`: integración.
-- `feature/lexer`, `feature/parser`, `feature/semantic`, `feature/executor`,
-  `feature/frontend`, `feature/docker`.
+- Motor (Wilver): `feature/lexer`, `feature/parser`, `feature/semantic`.
+- Ejecución, API, frontend, Docker e integración (Diego):
+  `feature/executor-7`, `feature/api-8`, `feature/frontend-9`,
+  `feature/docker-10`, `feature/pruebas-11`.
+- PWA: `feature/frontend` (fusionada en `develop`).
+- Documentación: `feature/docs` (este issue).
 
 ## Equipo
 

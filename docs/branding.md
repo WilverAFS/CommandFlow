@@ -12,14 +12,14 @@ En ambos, naranja como acento principal y azul como secundario, con glow neón.
 
 | Archivo | Uso |
 | --- | --- |
-| `logo.svg` | Logo maestro, fondo transparente. |
+| `docs/logo.svg` | Logo maestro, fondo transparente. |
 | `favicon.ico` | Favicon multi-tamaño (16/32/48), fondo transparente. |
 | `icon-192.png` | Icono PWA 192×192, fondo transparente. |
 | `icon-512.png` | Icono PWA 512×512, fondo transparente. |
 | `icon-maskable-512.png` | Icono maskable 512×512, fondo sólido `#1A1A1A`, logo al 80%. |
 | `apple-touch-icon.png` | Icono iOS 180×180, fondo sólido `#1A1A1A`. |
 | `manifest.webmanifest` | Manifiesto PWA. |
-| `render.py` | Regenera todos los PNG/ICO desde la geometría de `logo.svg`. |
+| `docs/render.py` | Regenera todos los PNG/ICO desde la geometría de `logo.svg` (escribe en `frontend/public/`). |
 
 ## Integración (frontend/public/)
 
@@ -54,4 +54,5 @@ En esta rama `frontend/public/` ya tiene todo lo necesario para la PWA:
 `apple-touch-icon.png`, `manifest.webmanifest` y el service worker mínimo
 (`sw.js`). El manifiesto referencia los 3 PNG y todos existen, así que la
 aplicación se puede instalar como PWA. Si algún icono hay que regenerarlo,
-usar `render.py` desde la geometría de `logo.svg`.
+usar `docs/render.py` desde la geometría de `docs/logo.svg` (escribe los
+archivos en `frontend/public/`).
