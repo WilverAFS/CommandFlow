@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Dispositivo } from "../services/api";
-import IconoDispositivo, { IconoModo } from "./IconoDispositivo";
+import IconoDispositivo from "./IconoDispositivo";
 import { estaActivo } from "../services/api";
 
 /** Tipos de dispositivo para el filtro de la sección Dispositivos. */
@@ -29,7 +29,7 @@ function Configuracion({ d }: { d: Dispositivo }) {
 }
 
 /** Configuración compacta del clima (dashboard): la temperatura directa,
- * sin la palabra "temperatura", y el modo con icono, no con palabras.
+ * sin la palabra "temperatura", y el modo con palabras, no con iconos.
  */
 function ConfiguracionCompacta({ d }: { d: Dispositivo }) {
   const c = d.configuracion;
@@ -41,7 +41,7 @@ function ConfiguracionCompacta({ d }: { d: Dispositivo }) {
       {temperatura !== undefined && (
         <span className="temperatura">{String(temperatura)}°</span>
       )}
-      {modo !== undefined && <IconoModo modo={String(modo)} />}
+      {modo !== undefined && <span className="modo">{String(modo)}</span>}
     </p>
   );
 }

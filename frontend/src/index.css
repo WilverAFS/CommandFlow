@@ -210,27 +210,73 @@ li {
   white-space: nowrap;
 }
 
-/* Consola simple del dashboard: botón ▶ en la esquina superior
- * derecha del recuadro.
+/* Consola simple del dashboard: botones ▶ y limpiar en la esquina
+ * superior derecha del recuadro.
  */
 .consola-simple {
   position: relative;
 }
 
 .consola-simple textarea {
-  padding-right: 3.5rem;
+  padding-right: 6.5rem;
 }
 
-.boton-play {
+.acciones-consola {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.boton-play {
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
   border-radius: 999px;
   font-size: 1.1rem;
   line-height: 1;
+}
+
+.boton-limpiar {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  color: var(--texto);
+  background: transparent;
+  border-color: var(--azul);
+  box-shadow: 0 0 10px rgba(16, 64, 249, 0.35);
+}
+
+.boton-limpiar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Recuadro de salida de la consola simple (dashboard): siempre
+ * visible y con área fija, para que la pantalla no se desplace al
+ * aparecer el resultado. La salida larga se desplaza dentro.
+ */
+.salida {
+  margin-top: 0.75rem;
+  height: 9rem;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  background: var(--codigo-bg);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.salida p {
+  margin: 0 0 0.35rem;
+}
+
+.salida-vacia {
+  color: var(--texto-tenue);
 }
 
 /* Estado de la ejecución debajo de la consola simple. */
@@ -251,28 +297,31 @@ li {
   border-color: var(--borde);
 }
 
-/* Icono del dispositivo: color y brillo según el estado. */
+/* Icono SVG del dispositivo: el color depende del estado. */
 .icono-dispositivo {
-  font-size: 2rem;
-  line-height: 1;
   display: inline-block;
+  line-height: 1;
 }
 
-.icono-grande {
-  font-size: 2.5rem;
+.icono-dispositivo svg {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.icono-grande svg {
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 .icono-activo {
+  color: var(--ok);
   filter: drop-shadow(0 0 6px rgba(55, 214, 122, 0.8));
 }
 
 .icono-inactivo {
-  filter: grayscale(1);
+  color: var(--texto-tenue);
   opacity: 0.6;
-}
-
-.icono-modo {
-  font-size: 1.4rem;
 }
 
 .configuracion-compacta {
@@ -285,6 +334,12 @@ li {
 .temperatura {
   font-size: 1.6rem;
   font-weight: 700;
+}
+
+.modo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-tenue);
 }
 
 /* Filtros (por tipo en Dispositivos, por estado en Notificaciones). */
