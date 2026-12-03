@@ -1,111 +1,328 @@
+/* Branding CommandFlow (docs/branding.md):
+ * naranja #FF8000 (acento principal), azul #1040F9 (secundario),
+ * gris claro #E6E6E6 y casi negro #1A1A1A. Modo oscuro: fondo #1A1A1A,
+ * texto #E6E6E6. Modo claro: fondo #E6E6E6, texto #1A1A1A.
+ * El tema se elige con el toggle del header y se guarda en
+ * localStorage; el atributo data-tema vive en <html>.
+ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --naranja: #ff8000;
+  --azul: #1040f9;
+  --gris: #e6e6e6;
+  --negro: #1a1a1a;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+:root,
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --bg-tarjeta: #242424;
+  --texto: #e6e6e6;
+  --texto-tenue: #b8b8b8;
+  --borde: #3d3d3d;
+  --codigo-bg: #101010;
+  --error-bg: #3d0f0f;
+  --error-borde: #ff5a5a;
+  --ok: #37d67a;
+  --sombra: rgba(0, 0, 0, 0.5) 0 10px 15px -3px;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --bg: #e6e6e6;
+  --bg-tarjeta: #ffffff;
+  --texto: #1a1a1a;
+  --texto-tenue: #555555;
+  --borde: #c9c9c9;
+  --codigo-bg: #f4f3ec;
+  --error-bg: #fde8e8;
+  --error-borde: #c81e1e;
+  --ok: #0a7a3d;
+  --sombra: rgba(0, 0, 0, 0.12) 0 10px 15px -3px;
+}
+
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100svh;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4 {
+  color: var(--texto);
+  line-height: 1.2;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+  font-size: 1.75rem;
   margin: 0;
 }
 
-code,
-.counter {
+h2 {
+  font-size: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+h4 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--azul);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
   font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  font-size: 1rem;
+  color: var(--texto);
+  background: var(--codigo-bg);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: 2px solid var(--naranja);
+  outline-offset: 1px;
+}
+
+button {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  background: var(--naranja);
+  border: 1px solid var(--naranja);
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 128, 0, 0.45);
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.boton-secundario {
+  color: var(--texto);
+  background: transparent;
+  border-color: var(--azul);
+  box-shadow: 0 0 10px rgba(16, 64, 249, 0.35);
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  background: var(--codigo-bg);
+  color: var(--texto);
+  padding: 0.75rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--codigo-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+/* Logo con glow neón (docs/branding.md). */
+.logo-neon {
+  filter: drop-shadow(0 0 6px rgba(255, 128, 0, 0.8))
+    drop-shadow(0 0 18px rgba(16, 64, 249, 0.45));
+  flex: none;
+}
+
+.ayuda {
+  color: var(--texto-tenue);
+}
+
+.fila {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.ejemplos {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borde);
+  box-shadow: none;
+  padding: 0.35rem 0.6rem;
+}
+
+.caja-error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-borde);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.caja-error p {
+  margin: 0.25rem 0 0;
+}
+
+.resultado {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--borde);
+}
+
+.insignia {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+
+.insignia-ok {
+  color: #062b16;
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.insignia-aviso {
+  color: #1a1a1a;
+  background: var(--naranja);
+  border-color: var(--naranja);
+}
+
+.insignia-error {
+  color: #fff;
+  background: #c81e1e;
+  border-color: #c81e1e;
+}
+
+.rejilla-dispositivos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta-dispositivo {
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-dispositivo h3 {
+  margin: 0 0 0.25rem;
+}
+
+.tipo-dispositivo {
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
+.configuracion {
+  font-weight: 600;
+}
+
+.operaciones {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+.lista-historial {
+  list-style: none;
+  padding: 0;
+}
+
+.elemento-historial {
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  color: var(--texto);
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde);
+  box-shadow: none;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .rejilla-dispositivos {
+    grid-template-columns: 1fr;
+  }
 }
