@@ -1,7 +1,8 @@
 """Tabla de símbolos inicial: dispositivos simulados de CommandFlow.
 
-Refleja la tabla del documento del proyecto. El estado vive en memoria por
-ahora; la persistencia en PostgreSQL llega con el backend.
+Refleja la Tabla 8 del documento del proyecto. El estado vive en memoria
+por ahora; la persistencia en PostgreSQL está en app/db (modelos +
+Alembic + seed) y se conecta en el issue #8.
 """
 
 DISPOSITIVOS = [
@@ -28,6 +29,13 @@ DISPOSITIVOS = [
         "tipo": "VENTILADOR",
         "estado": "APAGADO",
         "operaciones": ["ENCENDER", "APAGAR", "CONSULTAR"],
+    },
+    {
+        "id": "clima1",
+        "tipo": "CLIMA",
+        "estado": "APAGADO",
+        "configuracion": {"temperatura": 24, "modo": "AUTOMATICO"},
+        "operaciones": ["ENCENDER", "APAGAR", "CONSULTAR", "CONFIGURAR"],
     },
 ]
 

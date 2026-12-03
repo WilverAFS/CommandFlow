@@ -6,3 +6,7 @@ actualiza el estado, guarda el resultado y notifica a la interfaz. Para
 SEND_EMAIL solicita la operación al servicio de correo configurado
 (Mailpit).
 """
+
+from app.ejecutor.motor import MotorIR
+
+__all__ = ["MotorIR"]
