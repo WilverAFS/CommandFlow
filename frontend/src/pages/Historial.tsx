@@ -2,10 +2,8 @@ import { useEffect, useState } from "react";
 import {
   ejecucionPorId,
   listarEjecuciones,
-  listarNotificaciones,
   type EjecucionDetalle,
   type EjecucionResumen,
-  type Notificacion,
 } from "../services/api";
 
 function fecha(texto: string | null): string {
@@ -13,18 +11,20 @@ function fecha(texto: string | null): string {
   return new Date(texto).toLocaleString("es-MX");
 }
 
-/** Historial de ejecuciones y notificaciones (GET /api/v1/ejecuciones).
+/** Historial de ejecuciones (GET /api/v1/ejecuciones).
  *
  * Si el backend o la base de datos no responden, muestra el error y un
  * botón de reintento en lugar de romperse: el historial vive solo en
  * la base de datos (PR #19), así que sin ella no hay nada que listar.
+ *
+ * Las notificaciones ya no viven aquí: tienen su propia sección en el
+ * menú (Notificaciones).
  */
 export default function Historial() {
   const [ejecuciones, setEjecuciones] = useState<EjecucionResumen[]>([]);
   const [seleccionada, setSeleccionada] = useState<EjecucionDetalle | null>(
     null,
   );
-  const [notificaciones, setNotificaciones] = useState<Notificacion[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,12 +32,7 @@ export default function Historial() {
     setCargando(true);
     setError(null);
     try {
-      const [lista, notas] = await Promise.all([
-        listarEjecuciones(),
-        listarNotificaciones(),
-      ]);
-      setEjecuciones(lista);
-      setNotificaciones(notas);
+      setEjecuciones(await listarEjecuciones());
     } catch {
       setError(
         "No se pudo cargar el historial. Verifica que el backend y la base de datos estén corriendo.",
@@ -118,20 +113,6 @@ export default function Historial() {
                 ))}
               </ul>
             </div>
-          )}
-
-          <h3>Notificaciones</h3>
-          {notificaciones.length === 0 ? (
-            <p>Sin notificaciones.</p>
-          ) : (
-            <ul>
-              {notificaciones.map((n) => (
-                <li key={n.id}>
-                  {n.mensaje} · {n.leida ? "leída" : "sin leer"} ·{" "}
-                  {fecha(n.creado_en)}
-                </li>
-              ))}
-            </ul>
           )}
         </>
       )}

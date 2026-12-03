@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import Consola from "./components/Consola";
 import PanelDispositivos from "./components/PanelDispositivos";
+import Ayuda from "./pages/Ayuda";
 import Dashboard from "./pages/Dashboard";
 import Historial from "./pages/Historial";
+import Notificaciones from "./pages/Notificaciones";
 import {
   listarDispositivos,
   salud,
@@ -30,6 +32,7 @@ function App() {
   const [dispositivos, setDispositivos] = useState<Dispositivo[]>([]);
   const [saludApi, setSaludApi] = useState<Salud | null>(null);
   const [tema, setTema] = useState<Tema>(temaInicial);
+  const [menuAbierto, setMenuAbierto] = useState(false);
 
   const recargarDispositivos = useCallback(() => {
     listarDispositivos()
@@ -77,10 +80,37 @@ function App() {
       </header>
 
       <nav aria-label="Navegación principal">
-        <NavLink to="/">Dashboard</NavLink>
-        <NavLink to="/consola">Consola</NavLink>
-        <NavLink to="/dispositivos">Dispositivos</NavLink>
-        <NavLink to="/historial">Historial</NavLink>
+        <button
+          type="button"
+          className="boton-menu"
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
+          aria-expanded={menuAbierto}
+          aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        >
+          ☰ Menú
+        </button>
+        <div
+          className={menuAbierto ? "enlaces-nav nav-abierta" : "enlaces-nav"}
+        >
+          <NavLink to="/" onClick={() => setMenuAbierto(false)}>
+            Dashboard
+          </NavLink>
+          <NavLink to="/consola" onClick={() => setMenuAbierto(false)}>
+            Consola
+          </NavLink>
+          <NavLink to="/dispositivos" onClick={() => setMenuAbierto(false)}>
+            Dispositivos
+          </NavLink>
+          <NavLink to="/notificaciones" onClick={() => setMenuAbierto(false)}>
+            Notificaciones
+          </NavLink>
+          <NavLink to="/historial" onClick={() => setMenuAbierto(false)}>
+            Historial
+          </NavLink>
+          <NavLink to="/ayuda" onClick={() => setMenuAbierto(false)}>
+            Ayuda
+          </NavLink>
+        </div>
       </nav>
 
       <p role="status" className="estado-api">
@@ -102,7 +132,9 @@ function App() {
             path="/dispositivos"
             element={<PanelDispositivos dispositivos={dispositivos} />}
           />
+          <Route path="/notificaciones" element={<Notificaciones />} />
           <Route path="/historial" element={<Historial />} />
+          <Route path="/ayuda" element={<Ayuda />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

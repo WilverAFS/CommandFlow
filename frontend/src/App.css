@@ -38,6 +38,17 @@ nav {
   border-bottom: 1px solid var(--borde);
 }
 
+/* Botón de hamburguesa: solo visible en móvil (ver media query). */
+.boton-menu {
+  display: none;
+}
+
+.enlaces-nav {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
 nav a {
   color: var(--texto);
   text-decoration: none;
@@ -88,6 +99,23 @@ footer p {
 @media (max-width: 640px) {
   .cabecera {
     flex-wrap: wrap;
+  }
+
+  /* En móvil el navbar se convierte en hamburguesa: los enlaces se
+   * ocultan hasta pulsar ☰ Menú y se muestran en columna.
+   */
+  .boton-menu {
+    display: inline-block;
+  }
+
+  .enlaces-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .enlaces-nav.nav-abierta {
+    display: flex;
   }
 
   main {
