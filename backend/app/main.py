@@ -255,6 +255,58 @@ def listar_notificaciones(leida: bool | None = None):
     }
 
 
+@app.patch("/api/v1/notificaciones/{notificacion_id}/leer")
+def marcar_notificacion_leida(notificacion_id: int):
+    """Marca una notificación como leída. 404 si no existe."""
+
+    try:
+        with SessionLocal() as db:
+            fila = (
+                db.query(Notificacion)
+                .filter_by(id=notificacion_id)
+                .one_or_none()
+            )
+            if fila is None:
+                return _no_encontrado(
+                    f"La notificación {notificacion_id} no existe."
+                )
+            fila.leida = True
+            db.commit()
+            datos = notificacion_a_dict(fila)
+    except Exception as exc:
+        return _error_interno(
+            f"No se pudo marcar la notificación como leída: {exc}"
+        )
+    return {
+        "success": True,
+        "message": "Notificación marcada como leída.",
+        "data": datos,
+    }
+
+
+@app.post("/api/v1/notificaciones/leer-todas")
+def marcar_notificaciones_leidas():
+    """Marca todas las notificaciones no leídas como leídas."""
+
+    try:
+        with SessionLocal() as db:
+            cantidad = (
+                db.query(Notificacion).filter_by(leida=False).update(
+                    {"leida": True}
+                )
+            )
+            db.commit()
+    except Exception as exc:
+        return _error_interno(
+            f"No se pudo marcar las notificaciones como leídas: {exc}"
+        )
+    return {
+        "success": True,
+        "message": "Notificaciones marcadas como leídas.",
+        "data": {"leidas": cantidad},
+    }
+
+
 @app.get("/api/v1/docs", include_in_schema=False)
 def docs():
     """Documentación interactiva (Swagger UI) según el ContratoAPI."""

@@ -25,11 +25,19 @@ function estadoClase(estado: string): string {
  *
  * Tras cada ejecución avisa al padre (`alEjecutar`) para que el panel
  * vuelva a pedir los dispositivos y se vea el cambio sin recargar.
+ *
+ * `simple` (dashboard): solo la consola con el botón de ejecutar (▶) en
+ * la esquina superior derecha del recuadro y, debajo, si se completó
+ * bien o si ocurrió un error. Sin texto de ayuda, sin botón de limpiar,
+ * sin ejemplos y sin la salida de IR ni los resultados (eso queda para
+ * la vista Consola completa).
  */
 export default function Consola({
   alEjecutar,
+  simple = false,
 }: {
   alEjecutar?: (datos: DatosEjecucion) => void;
+  simple?: boolean;
 }) {
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -57,6 +65,63 @@ export default function Consola({
     } finally {
       setCargando(false);
     }
+  }
+
+  if (simple) {
+    return (
+      <section aria-label="Consola de instrucciones">
+        <h2>Consola</h2>
+        <div className="consola-simple">
+          <label htmlFor="comandos" className="solo-lectores">
+            Instrucciones
+          </label>
+          <textarea
+            id="comandos"
+            rows={6}
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            placeholder={"ENCENDER led1"}
+          />
+          <button
+            type="button"
+            className="boton-play"
+            onClick={() => void ejecutarTexto(texto)}
+            disabled={cargando || texto.trim() === ""}
+            aria-label={cargando ? "Ejecutando…" : "Ejecutar"}
+            title="Ejecutar"
+          >
+            ▶
+          </button>
+        </div>
+
+        {errorRed && (
+          <p role="alert" className="caja-error">
+            {errorRed}
+          </p>
+        )}
+
+        {errorMotor && (
+          <div role="alert" className="caja-error">
+            <strong>
+              {errorMotor.code}
+              {errorMotor.stage ? ` · ${errorMotor.stage}` : ""}
+              {errorMotor.line !== undefined
+                ? ` · línea ${errorMotor.line}, columna ${errorMotor.column ?? "?"}`
+                : ""}
+            </strong>
+            <p>{errorMotor.message}</p>
+          </div>
+        )}
+
+        {resultado && (
+          <p role="status" className="estado-ejecucion">
+            {resultado.estado === "COMPLETADA"
+              ? "✓ Completado correctamente."
+              : "⚠ Completado con errores."}
+          </p>
+        )}
+      </section>
+    );
   }
 
   return (

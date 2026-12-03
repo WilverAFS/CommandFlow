@@ -99,6 +99,11 @@ export type Notificacion = {
   creado_en: string | null;
 };
 
+/** Si el dispositivo está encendido o activo. */
+export function estaActivo(d: Dispositivo): boolean {
+  return d.estado === "ENCENDIDO" || d.estado === "ACTIVADA";
+}
+
 type Envoltura<T> = {
   success: boolean;
   message: string;
@@ -165,4 +170,18 @@ export async function listarNotificaciones(
   const consulta =
     leida === undefined ? "" : `?leida=${leida ? "true" : "false"}`;
   return pedir<Notificacion[]>(`/notificaciones${consulta}`);
+}
+
+export async function marcarNotificacionLeida(
+  id: number,
+): Promise<Notificacion> {
+  return pedir<Notificacion>(`/notificaciones/${id}/leer`, {
+    method: "PATCH",
+  });
+}
+
+export async function marcarTodasLeidas(): Promise<{ leidas: number }> {
+  return pedir<{ leidas: number }>("/notificaciones/leer-todas", {
+    method: "POST",
+  });
 }
