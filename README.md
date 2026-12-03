@@ -36,6 +36,16 @@ intermedio (IR) → optimización → motor de ejecución.
 
 ## Cómo levantar el sistema
 
+Antes del primer arranque, crea el archivo `.env` con la contraseña de
+PostgreSQL (sin él, Compose se niega a arrancar):
+
+```bash
+cp .env.example .env
+```
+
+Pon una contraseña fuerte en `POSTGRES_PASSWORD` dentro de `.env`. El
+`.env` nunca se sube a Git. Después:
+
 ```bash
 docker compose up --build
 ```
@@ -81,7 +91,26 @@ correo en Mailpit, CRUD y clima, errores e historial) está en
 [`docs/demo.md`](docs/demo.md). Las pruebas automatizadas que lo
 respaldan están en `backend/tests/test_integracion.py`.
 
-## Pruebas
+## Despliegue
+
+El sistema está desplegado en una instancia de GCP:
+
+- Aplicación: https://commandflow.wilverafs.dev
+- Bandeja de correos de prueba: https://mailpit.commandflow.wilverafs.dev
+- API: https://commandflow.wilverafs.dev/api/v1/health
+
+Para actualizar el despliegue (en la instancia, como `wilverflores2004`):
+
+```bash
+cd /opt/commandflow
+git pull
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+El archivo `docker-compose.prod.yml` hace que la consola llame a la API
+por el mismo origen (`/api/v1`); sin él, el navegador del visitante
+llamaría a su propio `localhost:8000`. El `.env` con `POSTGRES_PASSWORD`
+vive solo en el servidor y nunca se sube a Git.
 
 Backend (339 pruebas en verde, Pytest):
 
@@ -116,9 +145,12 @@ npm run lint
 
 ## Variables de entorno
 
-Backend (`backend/.env.example` → copiar como `backend/.env`):
+Backend (nombres y ejemplos en `backend/.env.example`): las variables se
+pasan por entorno al arrancar el backend. No hay carga automática de un
+archivo `backend/.env`: en local se exportan a mano y en Docker Compose
+las fija `docker-compose.yml` (la contraseña sale del `.env` de la raíz).
 
-- `DATABASE_URL`: conexión a PostgreSQL.
+- `DATABASE_URL`: conexión a PostgreSQL (ver `backend/.env.example`; en Docker Compose la fija `docker-compose.yml` con la contraseña del `.env` de la raíz).
 - `MAILPIT_HOST` (por defecto `localhost`) y `MAILPIT_PORT` (por defecto
   `1025`): servidor SMTP de pruebas. El código lee `MAILPIT_HOST` /
   `MAILPIT_PORT` (no `SMTP_HOST` / `SMTP_PORT`). En Docker Compose,
@@ -198,7 +230,9 @@ docker-compose.yml   # frontend, backend, postgres, mailpit
   `feature/executor-7`, `feature/api-8`, `feature/frontend-9`,
   `feature/docker-10`, `feature/pruebas-11`.
 - PWA: `feature/frontend` (fusionada en `develop`).
-- Documentación: `feature/docs` (este issue).
+- Corrección de la pantalla en negro al enviar correo: `feature/fix-correos-consola` (PR #26, fusionada en `develop`).
+- Correcciones de la revisión global: `feature/revision-global` (este PR).
+- Documentación: `feature/docs` (issue #6).
 
 ## Equipo
 

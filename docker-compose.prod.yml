@@ -1,0 +1,12 @@
+# CommandFlow — despliegue en producción (instance-commandflow).
+#
+# No afecta al desarrollo local: se usa junto al compose base con
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# La consola debe llamar a la API por el mismo origen (/api/v1), no por
+# http://localhost:8000: en el navegador del visitante, localhost es su
+# propia máquina, no el servidor.
+services:
+  frontend:
+    environment:
+      - VITE_API_URL=/api/v1

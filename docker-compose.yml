@@ -3,6 +3,10 @@
 # Un solo comando levanta todo el sistema:
 #   docker compose up --build
 #
+# Antes del primer arranque: copia .env.example como .env y pon una
+# contraseña fuerte en POSTGRES_PASSWORD (sin .env, Compose se niega
+# a arrancar). El .env nunca se sube a Git (está en .gitignore).
+#
 # Servicios y puertos (ver Documentacion-CommandFlow, "Configuración Docker"):
 #   frontend  React + Vite ............ http://localhost:5173
 #   backend   FastAPI ................. http://localhost:8000/docs
@@ -17,14 +21,14 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "5173:5173"
+      - "127.0.0.1:5173:5173"
     environment:
       - VITE_API_URL=http://localhost:8000/api/v1
     depends_on:
       backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:5173/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -33,9 +37,9 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      - DATABASE_URL=postgresql+psycopg2://commandflow:commandflow@postgres:5432/commandflow
+      - DATABASE_URL=postgresql+psycopg2://commandflow:${POSTGRES_PASSWORD}@postgres:5432/commandflow
       - MAILPIT_HOST=mailpit
       - MAILPIT_PORT=1025
     depends_on:
@@ -54,10 +58,10 @@ services:
     image: postgres:16-alpine
     environment:
       - POSTGRES_USER=commandflow
-      - POSTGRES_PASSWORD=commandflow
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en el archivo .env}
       - POSTGRES_DB=commandflow
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -69,8 +73,8 @@ services:
   mailpit:
     image: axllent/mailpit
     ports:
-      - "1025:1025"
-      - "8025:8025"
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   pgdata:
