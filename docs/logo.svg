@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CommandFlow: casa inteligente con consola">
+  <title>CommandFlow</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Casa -->
+    <polyline points="72,212 256,104 440,212" stroke="#FF8000" stroke-width="24"/>
+    <polyline points="124,212 124,404 388,404 388,212" stroke="#FF8000" stroke-width="24"/>
+    <!-- Consola >_ -->
+    <polyline points="172,232 224,260 172,288" stroke="#1040F9" stroke-width="18"/>
+    <line x1="240" y1="308" x2="300" y2="308" stroke="#1040F9" stroke-width="18"/>
+  </g>
+</svg>
