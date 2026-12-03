@@ -182,7 +182,10 @@ export default function Consola({
               <h3>Correos</h3>
               <ul>
                 {resultado.correos.map((c, i) => (
-                  <li key={i}>{c}</li>
+                  <li key={i}>
+                    {c.destinatario} — {c.mensaje} ({c.estado}
+                    {c.detalle ? `: ${c.detalle}` : ""})
+                  </li>
                 ))}
               </ul>
             </>
