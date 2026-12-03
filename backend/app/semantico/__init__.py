@@ -44,6 +44,7 @@ from app.semantico.tabla import (
     TEMPERATURA_MIN,
     Dispositivo,
     TablaSimbolos,
+    tabla_desde_dicts,
     tabla_inicial,
 )
 
@@ -69,6 +70,7 @@ __all__ = [
     "TEMPERATURA_MAX",
     "TEMPERATURA_MIN",
     "TablaSimbolos",
+    "tabla_desde_dicts",
     "tabla_inicial",
     "validar",
     "validar_texto",

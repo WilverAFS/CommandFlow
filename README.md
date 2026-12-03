@@ -72,6 +72,18 @@ docker compose down -v
 (`-v` borra el volumen `pgdata` con los datos de PostgreSQL; sin `-v` los
 datos se conservan entre arranques.)
 
+## Demostración
+
+El guion paso a paso de la demostración final (consola, notificaciones,
+correo en Mailpit, CRUD y clima, errores e historial) está en
+[`docs/demo.md`](docs/demo.md). Las pruebas automatizadas que lo
+respaldan están en `backend/tests/test_integracion.py`:
+
+```bash
+cd backend
+pytest tests/
+```
+
 ## Desarrollo sin Docker
 
 Backend:
