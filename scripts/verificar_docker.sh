@@ -20,6 +20,12 @@ fi
 
 FALLOS=0
 
+# La contraseña de PostgreSQL vive en .env (ver .env.example).
+if [ ! -f .env ]; then
+  echo "Falta el archivo .env: copia .env.example como .env y pon una contraseña en POSTGRES_PASSWORD." >&2
+  exit 1
+fi
+
 comprobar() {
   # comprobar <nombre> <comando...>
   nombre="$1"

@@ -2,6 +2,11 @@
 
 La URL se toma de DATABASE_URL (ver backend/.env.example). En Docker Compose
 la fija el servicio backend; en local se lee del archivo .env.
+
+El valor por defecto de abajo es SOLO para desarrollo local (un PostgreSQL
+propio con ese usuario y contraseña). En producción la contraseña real va
+en el .env del despliegue y es distinta: nunca uses el valor por defecto
+fuera de tu máquina.
 """
 
 import os

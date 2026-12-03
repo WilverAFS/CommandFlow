@@ -26,6 +26,9 @@ sh scripts/verificar_docker.sh
 Se abren tres pestañas: la aplicación en http://localhost:5173
 (consola, panel e historial), la API en http://localhost:8000/docs y
 Mailpit en http://localhost:8025 (bandeja de correos de prueba).
+El sistema también está desplegado en https://commandflow.wilverafs.dev
+(Mailpit en https://mailpit.commandflow.wilverafs.dev); la demo puede
+hacerse ahí sin levantar nada en local.
 
 ## 1. La consola y el panel
 
@@ -37,8 +40,8 @@ Primero `ENCENDER led1`: led1 pasa a ENCENDIDO en el panel y la
 respuesta muestra la IR `SET_STATE led1 ON, HALT`. Después
 `CONSULTAR led1`: el registro muestra `led1 está ENCENDIDO`. Luego el
 condicional `SI led1 == ENCENDIDO ENTONCES APAGAR led1`: la condición es
-verdadera y led1 vuelve a APAGADO. Se sigue con `ACTIVAR alarma1`
-(alarma1 queda ACTIVADA), `DESACTIVAR alarma1` (queda DESACTIVADA) y
+verdadera y led1 vuelve a APAGADO. Se sigue con `DESACTIVAR alarma1`
+(alarma1 queda DESACTIVADA), `ACTIVAR alarma1` (queda ACTIVADA) y
 `LISTAR DISPOSITIVOS`, que muestra los 5 dispositivos en el registro.
 
 ## 2. Notificación visible en la interfaz
@@ -50,15 +53,17 @@ ajustada` como no leída.
 ## 3. Correo en Mailpit
 
 `ENVIAR CORREO A "demo@local.test" MENSAJE "Prueba"`: la consola muestra
-el correo enviado y en http://localhost:8025 aparece el mensaje en la
+el correo enviado y la sección Correos con `demo@local.test — Prueba
+(enviado)`; en http://localhost:8025 aparece el mensaje en la
 bandeja, con asunto `CommandFlow`.
 
 ## 4. CRUD y clima (Tabla 15)
 
 La secuencia completa sobre un dispositivo nuevo, paso a paso por la
 consola: `CREAR DISPOSITIVO clima2 TIPO CLIMA NOMBRE "Recámara"`
-(clima2 aparece en el panel, apagado), `CONSULTAR clima2` (muestra tipo
-CLIMA, estado APAGADO y configuración 24 °C / AUTOMATICO),
+(clima2 aparece en el panel, apagado), `CONSULTAR clima2` (el registro
+muestra `clima2 está APAGADO` y la tarjeta muestra tipo CLIMA y
+configuración 24 °C / AUTOMATICO),
 `ACTUALIZAR DISPOSITIVO clima2 UBICACION "Planta alta"` (la tarjeta de
 clima2 muestra la ubicación), `CONFIGURAR clima2 TEMPERATURA 24` (la
 tarjeta muestra la temperatura objetivo), `ENCENDER clima2` (pasa a
