@@ -201,6 +201,39 @@ def tabla_inicial() -> TablaSimbolos:
     )
 
 
+def tabla_desde_dicts(dispositivos: Iterable[dict]) -> TablaSimbolos:
+    """Construye una tabla a partir de los dicts de ``app.dispositivos``.
+
+    La API valida cada programa contra el estado **actual** (issue #11):
+    un dispositivo creado con ``CREAR DISPOSITIVO`` en una petición
+    anterior debe existir para la siguiente (``CONSULTAR``,
+    ``CONFIGURAR``...), y uno eliminado debe seguir registrado como
+    inactivo para que ``ENCENDER`` tras ``ELIMINAR`` sea
+    ``SEM_DEVICE_NOT_FOUND`` y un segundo ``CREAR`` sea
+    ``SEM_DUPLICATE_DEVICE``.  Los campos que los dicts en memoria no
+    siempre traen (``nombre``, ``ubicacion``, ``activo``) toman los
+    mismos valores por defecto que la API.
+    """
+    entradas = []
+    for d in dispositivos:
+        tipo = d["tipo"]
+        entradas.append(
+            Dispositivo(
+                identificador=d["id"],
+                tipo=tipo,
+                estado=d["estado"],
+                ubicacion=d.get("ubicacion"),
+                configuracion=dict(d.get("configuracion") or {}),
+                operaciones=tuple(
+                    d.get("operaciones") or OPERACIONES_POR_TIPO.get(tipo, ())
+                ),
+                activo=d.get("activo", True),
+                nombre=d.get("nombre") or d["id"],
+            )
+        )
+    return TablaSimbolos(entradas)
+
+
 __all__ = [
     "CONFIGURACION_CLIMA_INICIAL",
     "Dispositivo",
@@ -210,5 +243,6 @@ __all__ = [
     "TEMPERATURA_MAX",
     "TEMPERATURA_MIN",
     "TablaSimbolos",
+    "tabla_desde_dicts",
     "tabla_inicial",
 ]

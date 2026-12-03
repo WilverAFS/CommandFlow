@@ -38,6 +38,7 @@ from app.parser import (
     parse_text,
 )
 from app.semantico import validar
+from app.semantico.tabla import TablaSimbolos
 
 from app.ir.optimizador import optimizar
 
@@ -162,14 +163,20 @@ def generar_ir(programa: Programa | Nodo) -> list[str]:
     return GeneradorIR().generar(programa)
 
 
-def generar_ir_texto(texto: str) -> list[str]:
+def generar_ir_texto(texto: str, tabla: TablaSimbolos | None = None) -> list[str]:
     """Ejecuta lexer, parser, semántica, IR y optimización sobre ``texto``.
 
     Los errores de cada fase se propagan sin llegar a las siguientes.  El
     resultado es la IR ya optimizada que consume el ejecutor.
+
+    ``tabla`` es la tabla de símbolos contra la que se valida: si se omite
+    se usa la inicial (los 5 dispositivos de la Tabla 8).  La API pasa la
+    tabla construida desde el estado actual para que los dispositivos
+    creados o eliminados en peticiones anteriores se tengan en cuenta
+    (issue #11).
     """
     programa = parse_text(texto)
-    validar(programa)
+    validar(programa, tabla)
     return optimizar(generar_ir(programa))
 
 

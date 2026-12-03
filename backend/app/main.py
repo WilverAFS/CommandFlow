@@ -41,6 +41,7 @@ from app.db.persistencia import (
 from app.dispositivos import DISPOSITIVOS, listar_dispositivos
 from app.ejecutor.motor import MotorIR
 from app.ir import generar_ir_texto
+from app.semantico.tabla import tabla_desde_dicts
 from app.lexer import LexerError
 from app.parser import ParserError
 from app.semantico import SemanticError
@@ -357,7 +358,11 @@ def ejecutar(instruccion: dict):
         )
 
     try:
-        ir = generar_ir_texto(texto)
+        # La validación semántica usa el estado actual, no solo los 5
+        # iniciales (issue #11): un dispositivo creado con CREAR en una
+        # petición anterior existe para la siguiente, y uno eliminado
+        # sigue registrado como inactivo.
+        ir = generar_ir_texto(texto, tabla_desde_dicts(listar_dispositivos()))
         resultado = MotorIR(listar_dispositivos()).ejecutar(ir)
     except (LexerError, ParserError, SemanticError) as exc:
         # Errores del motor (léxico, sintáctico o semántico): 422 con
