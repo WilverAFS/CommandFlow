@@ -1,21 +1,96 @@
+/* Estructura de la app: header, navbar y footer persistentes; el <main>
+ * cambia con las rutas sin remontar el resto (react-router-dom).
+ */
+
+.aplicacion {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  border-inline: 1px solid var(--borde);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.cabecera p {
+  margin: 0.15rem 0 0;
+  color: var(--texto-tenue);
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+nav a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background: var(--bg-tarjeta);
+}
+
+nav a.active {
+  color: #1a1a1a;
+  background: var(--naranja);
+  box-shadow: 0 0 12px rgba(255, 128, 0, 0.45);
+}
+
+.estado-api {
+  padding: 0.75rem 1.25rem 0;
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
+}
+
 main {
-  font-family: system-ui, sans-serif;
-  max-width: 720px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+  flex: 1;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-textarea {
+main > section {
   width: 100%;
-  font-family: monospace;
 }
 
-button {
-  margin-top: 0.5rem;
+footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-tenue);
+  font-size: 0.9rem;
 }
 
-pre {
-  background: #f4f4f4;
-  padding: 0.5rem;
-  overflow-x: auto;
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cabecera {
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 1rem;
+  }
 }
