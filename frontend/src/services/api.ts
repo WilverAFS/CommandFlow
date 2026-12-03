@@ -51,6 +51,13 @@ export type ResultadoEjecucion = {
   dispositivo: string | null;
 };
 
+export type CorreoEnviado = {
+  destinatario: string;
+  mensaje: string;
+  estado: string;
+  detalle?: string | null;
+};
+
 export type DatosEjecucion = {
   id: number | null;
   texto: string;
@@ -60,7 +67,7 @@ export type DatosEjecucion = {
   dispositivos: Dispositivo[];
   registro: string[];
   notificaciones: string[];
-  correos: string[];
+  correos: CorreoEnviado[];
   persistencia: {
     guardado: boolean;
     ejecucion_id?: number;
